@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Platformasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content">
+        <section class="hero-shell">
+            <div class="hero-panel">
+                <span class="eyebrow">Izx Platformasi</span>
+                <h1>IZX ANIME PORTALIGA HUSH KELIBSIZ</h1>
+                <p>IZX ENG SIFATLI ANIMELAR MASKANI</p>
+            </div>
+        </section>
+
+        <div id="login-section" class="container">
+            <h2>Tizimga kirish</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Foydalanuvchi nomi" required>
+                <input type="password" id="password" placeholder="Parol" required>
+                <button type="submit">Kirish</button>
+            </form>
+            <p id="login-error" class="error"></p>
+        </div>
+
+    <div id="admin-section" class="container hidden">
+        <div class="header">
+            <h2>Admin Panel</h2>
+            <button onclick="logout()">Chiqish</button>
+        </div>
+        
+        <div class="card">
+            <h3>Yangi Bo'lim Yaratish</h3>
+            <input type="text" id="category-name" placeholder="Bo'lim nomi (Masalan: Shounen, Seinen)">
+            <button onclick="createCategory()">Bo'limni saqlash</button>
+        </div>
+
+        <div class="card">
+            <h3>Anime Yuklash</h3>
+            <select id="anime-category-select">
+                </select>
+            <input type="text" id="anime-title" placeholder="Anime nomi">
+            <input type="url" id="anime-url" placeholder="Video havola (URL)">
+            <button onclick="uploadAnime()">Animeni yuklash</button>
+        </div>
+
+        <div class="card">
+            <h3>Yangi Foydalanuvchi Yaratish</h3>
+            <input type="text" id="new-user-username" placeholder="Foydalanuvchi nomi">
+            <input type="password" id="new-user-password" placeholder="Parol">
+            <input type="password" id="new-user-password-confirm" placeholder="Parolni tasdiqlang">
+            <button onclick="createUser()">Foydalanuvchini yaratish</button>
+            <p id="user-creation-message" class="info"></p>
+        </div>
+    </div>
+
+    <div id="user-section" class="container hidden">
+        <div class="header">
+            <h2>Xush kelibsiz, <span id="user-display-name">Kuzatuvchi</span>!</h2>
+            <button onclick="logout()">Chiqish</button>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Anime qidiring..." onkeyup="searchAnime()">
+            <button onclick="searchAnime()">Qidirish</button>
+        </div>
+
+        <div id="anime-display-container">
+            </div>
+    </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
